@@ -1,0 +1,7 @@
+plugins {
+    scala
+}
+
+dependencies {
+    implementation("org.scala-lang:scala3-library_3:3.4.2")
+}
