@@ -51,5 +51,5 @@ class Event(
         _participants.removeIf { it.id == participantId }
 
     override fun toString(): String =
-        "$title @ $venue.name on $date $time (${_participants.size}/${venue.capacity})"
+        "$title @ ${venue.name} on $date $time (${_participants.size}/${venue.capacity})"
 }

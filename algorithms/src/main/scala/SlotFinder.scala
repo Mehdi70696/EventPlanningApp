@@ -52,6 +52,6 @@ object SlotFinder {
         venue <- LazyList.from(eligibleVenues)
       } yield (venue, date)
 
-    candidates.find { case (venue, date) => !bookedSet.contains((venue.id, date)) }
+    candidates.find { case (venue, date) => !bookedSet.contains((venue.venueId, date)) }
   }
 }
