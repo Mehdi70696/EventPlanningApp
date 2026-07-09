@@ -1,0 +1,7 @@
+.gradle/
+build/
+*.class
+event_data.txt
+.idea/
+*.iml
+out/
