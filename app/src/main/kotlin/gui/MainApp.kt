@@ -34,6 +34,14 @@ class MainApp : JFrame("Event Planner") {
     private val eventTableModel = DefaultTableModel(arrayOf("Title", "Date", "Time", "Venue", "Registered"), 0)
     private val participantTableModel = DefaultTableModel(arrayOf("Name", "Email"), 0)
 
+    // Combo boxes that list venues/participants/events. Kept as fields (rather
+    // than locals inside their tab-builder functions) so refreshAllTables()
+    // can keep them in sync with the domain model no matter which tab is
+    // currently visible.
+    private val eventVenueCombo = JComboBox<String>()
+    private val registerParticipantCombo = JComboBox<String>()
+    private val registerEventCombo = JComboBox<String>()
+
     init {
         store.load(planner)
 
@@ -100,7 +108,7 @@ class MainApp : JFrame("Event Planner") {
         val titleField = JTextField()
         val dateField = JTextField("2026-08-01")
         val timeField = JTextField("09:00")
-        val venueCombo = JComboBox<String>()
+        val venueCombo = eventVenueCombo
         val descriptionField = JTextField()
 
         form.add(JLabel("Title")); form.add(titleField)
@@ -127,10 +135,6 @@ class MainApp : JFrame("Event Planner") {
                 JOptionPane.showMessageDialog(this, ex.message, "Could not create event", JOptionPane.ERROR_MESSAGE)
             }
         }
-
-        // Refresh venue combo whenever the tab is shown
-        addPropertyChangeListener { refreshVenueCombo(venueCombo) }
-        refreshVenueCombo(venueCombo)
 
         val bottom = JPanel(BorderLayout())
         bottom.add(form, BorderLayout.CENTER)
@@ -173,8 +177,8 @@ class MainApp : JFrame("Event Planner") {
     private fun buildRegisterTab(): JPanel {
         val panel = JPanel(BorderLayout())
         val form = JPanel(GridLayout(0, 2, 4, 4))
-        val participantCombo = JComboBox<String>()
-        val eventCombo = JComboBox<String>()
+        val participantCombo = registerParticipantCombo
+        val eventCombo = registerEventCombo
         form.add(JLabel("Participant")); form.add(participantCombo)
         form.add(JLabel("Event")); form.add(eventCombo)
 
@@ -196,13 +200,6 @@ class MainApp : JFrame("Event Planner") {
                 JOptionPane.showMessageDialog(this, ex.message, "Could not register", JOptionPane.ERROR_MESSAGE)
             }
         }
-
-        addPropertyChangeListener {
-            refreshParticipantCombo(participantCombo)
-            refreshEventCombo(eventCombo)
-        }
-        refreshParticipantCombo(participantCombo)
-        refreshEventCombo(eventCombo)
 
         panel.add(form, BorderLayout.CENTER)
         panel.add(registerButton, BorderLayout.SOUTH)
@@ -325,6 +322,10 @@ class MainApp : JFrame("Event Planner") {
         planner.allParticipants().forEach { p: Participant ->
             participantTableModel.addRow(arrayOf(p.name, p.email))
         }
+
+        refreshVenueCombo(eventVenueCombo)
+        refreshParticipantCombo(registerParticipantCombo)
+        refreshEventCombo(registerEventCombo)
     }
 }
 

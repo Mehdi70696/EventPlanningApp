@@ -74,6 +74,21 @@ a design decision, not an accident.
   onto the real `Event` objects (currently preview-only, see above).
 - `.gitignore` / actual git repo init + first commit (item g in the brief).
 
+## Known limitations
+
+- **Persistence delimiter**: `FileEventStore` uses `|` to separate fields with
+  no escaping. A venue name, participant name/email, or event title/description
+  containing a literal `|` character will corrupt that line on save/load.
+  Fine for normal use, but worth calling out rather than leaving undocumented
+  — an escaping scheme (or switching to a real serialization format) would
+  be the fix.
+- **Combo box refresh (fixed)**: an earlier version of the GUI wired venue/
+  participant/event dropdowns to `addPropertyChangeListener` on the JFrame,
+  which does not fire on tab switches or data changes — so those dropdowns
+  only ever populated once at startup. Fixed by making them instance fields
+  refreshed centrally from `refreshAllTables()`, which already runs after
+  every add/register action.
+
 ## Building & running
 
 Requires JDK 17+ and internet access for Gradle to download dependencies
