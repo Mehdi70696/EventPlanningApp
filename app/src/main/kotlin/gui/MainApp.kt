@@ -261,9 +261,12 @@ class MainApp : JFrame("Event Planner") {
 
                 val sb = StringBuilder("Conflict-free schedule:\n\n")
                 scheduled.forEach { s ->
-                    val moved = s.date() != s.event().date()
+                    val dateChanged = s.date() != s.event().date()
+                    val venueChanged = s.venue().venueId() != s.event().preferredVenueId()
                     sb.append("  ${s.event().title()} -> ${s.venue().venueName()} on ${s.date()} at ${s.time()}")
-                    if (moved) sb.append("  [moved from ${s.event().date()} to resolve a conflict]")
+                    if (dateChanged || venueChanged) {
+                        sb.append("  [moved from ${s.event().date()} to resolve a conflict]")
+                    }
                     sb.append("\n")
                 }
                 if (!unresolved.isEmpty()) {

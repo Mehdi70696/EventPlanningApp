@@ -74,6 +74,14 @@ a design decision, not an accident.
   onto the real `Event` objects (currently preview-only, see above).
 - `.gitignore` / actual git repo init + first commit (item g in the brief).
 
+- **Name-based lookups are ambiguous**: the Register tab's dropdowns (and
+  venue lookup when creating an event) match by display name/title, not by
+  ID. Two participants named "Alex Kim", or two events both called
+  "Kickoff", can't be told apart by the GUI — whichever matches first wins.
+  Fine for a small demo dataset, but a real fix means showing a disambiguated
+  label (e.g. name + short ID) or backing the combo boxes with actual
+  id-keyed items instead of plain strings.
+
 ## Known limitations
 
 - **Persistence delimiter**: `FileEventStore` uses `|` to separate fields with
